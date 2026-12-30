@@ -28,9 +28,9 @@ export default function AdminLoginPage() {
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
 
-    // Demo Account Credentials
-    const DEMO_EMAIL = "admin@email.com";
-    const DEMO_PASSWORD = "48590684";
+    const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL || "";
+    const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || "";
+
 
     // Auto Fill Demo Credentials
     const handleAutoFill = () => {
