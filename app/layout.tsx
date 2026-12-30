@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Amatic_SC, Exo_2 } from "next/font/google";
 import "./globals.css";
+import { ToastContainer } from "react-toastify";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const amatic = Amatic_SC({
+  variable: "--font-amatic",
   subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const exo = Exo_2({
+  variable: "--font-exo",
   subsets: ["latin"],
 });
 
@@ -21,9 +23,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${amatic.variable} ${exo.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body cz-shortcut-listen="true" className="min-h-full flex flex-col">
+        {children}
+        <ToastContainer
+          position="top-right"
+          autoClose={1500}
+          newestOnTop
+          closeOnClick
+          pauseOnHover
+          theme="light"
+          toastClassName="!w-[calc(100vw-24px)] !max-w-[350px] !rounded-xl !text-sm sm:!w-[350px]"
+          className="!top-3 !right-3 !w-auto sm:!top-5 sm:!right-5"
+        />
+      </body>
     </html>
   );
 }
