@@ -28,12 +28,18 @@ export default function AdminLoginPage() {
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
 
-    const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL || "";
-    const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || "";
-
+    // Get Demo Credentials from Environment Variables
+    const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL?.trim() || "";
+    const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD?.trim() || "";
 
     // Auto Fill Demo Credentials
     const handleAutoFill = () => {
+        if (!DEMO_EMAIL || !DEMO_PASSWORD) {
+            toast.error("Demo credentials are not configured!");
+            console.error("Missing NEXT_PUBLIC_DEMO_EMAIL or NEXT_PUBLIC_DEMO_PASSWORD");
+            return;
+        }
+
         setEmail(DEMO_EMAIL);
         setPassword(DEMO_PASSWORD);
 
@@ -114,7 +120,8 @@ export default function AdminLoginPage() {
                                 placeholder="Enter your email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 outline-none transition focus:border-[#FF4B5F] focus:ring-2 focus:ring-[#FF4B5F]/10"
+                                disabled={loading}
+                                className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 outline-none transition focus:border-[#FF4B5F] focus:ring-2 focus:ring-[#FF4B5F]/10 disabled:bg-gray-50"
                                 required
                             />
                         </div>
@@ -134,13 +141,16 @@ export default function AdminLoginPage() {
                                 placeholder="Enter your password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-12 outline-none transition focus:border-[#FF4B5F] focus:ring-2 focus:ring-[#FF4B5F]/10"
+                                disabled={loading}
+                                className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-12 outline-none transition focus:border-[#FF4B5F] focus:ring-2 focus:ring-[#FF4B5F]/10 disabled:bg-gray-50"
                                 required
                             />
 
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
+                                disabled={loading}
+                                aria-label={showPassword ? "Hide password" : "Show password"}
                                 className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#FF4B5F]"
                             >
                                 {showPassword ? <FaEyeSlash /> : <FaEye />}
